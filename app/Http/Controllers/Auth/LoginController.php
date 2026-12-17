@@ -39,8 +39,7 @@ class LoginController extends Controller
 
     public function store(LoginRequest $request): RedirectResponse
     {
-        $field = $request->loginField();
-        $user = User::query()->where($field, $request->input('login'))->first();
+        $user = User::findForLogin((string) $request->input('login'));
 
         if (! $user || ! Hash::check((string) $request->input('password'), (string) $user->password)) {
             $this->security->recordLoginAttempt($request, $user, false);

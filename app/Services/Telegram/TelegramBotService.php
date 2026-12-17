@@ -473,11 +473,7 @@ HTML;
         $login = trim((string) $login);
         $password = (string) $password;
 
-        $user = User::query()
-            ->where(function ($query) use ($login) {
-                $query->where('email', $login)->orWhere('username', $login);
-            })
-            ->first();
+        $user = User::findForLogin($login);
 
         if (! $user || ! Hash::check($password, $user->password) || ! $user->is_active || ! $user->is_admin) {
             $this->hitLoginFailure($chatId);

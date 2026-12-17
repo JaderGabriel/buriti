@@ -5,6 +5,14 @@
 
     RewriteEngine On
 
+    # Segredos e ficheiros ocultos, mesmo que alguém os copie para public/.
+    RewriteRule ^\.well-known/ - [L]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|sqlite3?|log|bak|old|orig|swp|save|ini|key|pem|p12|pfx)$ - [F,L]
+
+    # Uploads em public/storage nunca são executados como PHP.
+    RewriteRule ^storage/.+\.(php[0-9]?|phtml|phar)$ - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

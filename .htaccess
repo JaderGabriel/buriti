@@ -1,0 +1,46 @@
+# O document root de produção aponta para a raiz do projeto (a app vive em /public).
+# Sem isto, o Apache entrega .env, .git e o código-fonte como ficheiros estáticos.
+# O PHP não chega a correr nesses pedidos — a negação tem de ser aqui.
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Renovação TLS (Let's Encrypt) continua possível.
+    RewriteRule ^\.well-known/ - [L]
+
+    # .env, .git, .htaccess e qualquer outro ficheiro ou pasta oculta.
+    RewriteRule (^|/)\. - [F,L]
+
+    # Código, configuração, logs, dependências e chaves fora de public/.
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|node_modules|libraries)(/|$) - [F,L]
+
+    # Manifestos e entrypoints que revelam a stack ou não devem ser executados via HTTP.
+    RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|auth\.json|phpunit\.xml(\.dist)?|vite\.config\..+|webpack\.mix\.js|yarn\.lock|pnpm-lock\.yaml)$ - [F,L]
+
+    # Cópias, dumps e material criptográfico.
+    RewriteRule \.(sql|sqlite3?|log|bak|old|orig|swp|save|ini|key|pem|p12|pfx)$ - [F,L]
+
+    # Scripts deixados na pasta pública de uploads.
+    RewriteRule ^public/storage/.+\.(php[0-9]?|phtml|phar)$ - [F,L]
+
+    # Arquivos de backup na raiz. Zips servidos em public/storage continuam acessíveis.
+    RewriteRule ^(?!public/).+\.(zip|gz|tgz|tar|7z)$ - [F,L]
+
+    # A home continua a entrar pela pasta public/.
+    RewriteRule ^$ public/ [R=301,L]
+</IfModule>

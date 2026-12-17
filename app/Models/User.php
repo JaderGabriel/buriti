@@ -139,6 +139,21 @@ class User extends Authenticatable
         return static::query()->where('telegram_chat_id', $chatId)->first();
     }
 
+    public static function findForLogin(string $login): ?self
+    {
+        $login = trim($login);
+
+        if ($login === '') {
+            return null;
+        }
+
+        return static::query()
+            ->where(function (Builder $query) use ($login) {
+                $query->where('email', $login)->orWhere('username', $login);
+            })
+            ->first();
+    }
+
     public function isTelegramAdminSession(): bool
     {
         return $this->is_admin && $this->is_active && filled($this->telegram_chat_id);

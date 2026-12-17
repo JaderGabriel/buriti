@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Contingência local/servidor: tira a leitura pública do .env sem imprimir o conteúdo.
+# Não substitui o .htaccess — o Apache serve o ficheiro antes do PHP se o document root for a raiz.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+shopt -s nullglob
+for file in .env .env.backup .env.production .env.local; do
+    if [[ -f "$file" ]]; then
+        chmod 600 "$file"
+        echo "permissão 600: $file"
+    fi
+done
+
+if [[ ! -f .htaccess ]] || ! grep -q 'composer\\.(json|lock)' .htaccess; then
+    echo "falta o .htaccess de bloqueio na raiz" >&2
+    exit 1
+fi
+
+echo "webroot protegido em $ROOT"

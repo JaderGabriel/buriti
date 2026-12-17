@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\Auth\PasswordTwoFactorService;
+use App\Services\Auth\TotpService;
 use App\Services\Telegram\TelegramBotService;
 use App\Services\Telegram\TelegramWebAuthService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -200,5 +202,43 @@ class TelegramWebLoginTest extends TestCase
         ]))->assertRedirect(route('login'));
 
         $this->assertGuest();
+    }
+
+    public function test_telegram_status_polling_does_not_starve_two_factor_resend_throttle(): void
+    {
+        $totp = app(TotpService::class);
+        $secret = $totp->generateSecret();
+        $this->admin->forceFill([
+            'totp_secret' => $secret,
+            'totp_confirmed_at' => now(),
+        ])->save();
+
+        $token = $this->postJson(route('login.telegram.start'))->json('token');
+
+        for ($i = 0; $i < 8; $i++) {
+            $this->getJson(route('login.telegram.status', ['token' => $token]))
+                ->assertOk()
+                ->assertJsonPath('status', 'pending');
+        }
+
+        $this->postWebhook([
+            'message' => [
+                'chat' => ['id' => 999001],
+                'text' => '/start weblogin_'.$token,
+            ],
+        ])->assertOk();
+
+        $this->get(route('login.telegram.complete', ['token' => $token]))
+            ->assertRedirect(route('login.two-factor'));
+
+        $this->assertGuest();
+        $this->assertTrue(session()->has(PasswordTwoFactorService::SESSION_KEY));
+
+        $this->from(route('login.two-factor'))
+            ->post(route('login.two-factor.resend'))
+            ->assertRedirect(route('login.two-factor'))
+            ->assertSessionHas('status');
+
+        Http::assertSent(fn ($request) => str_contains($request->url(), 'sendMessage'));
     }
 }

@@ -393,9 +393,24 @@ class UserSecurityTest extends TestCase
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $response->assertHeader('X-Permitted-Cross-Domain-Policies', 'none');
+        $response->assertHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+        $response->assertHeader('Cross-Origin-Resource-Policy', 'same-origin');
+        $response->assertHeaderMissing('Strict-Transport-Security');
 
         $csp = (string) $response->headers->get('Content-Security-Policy');
         $this->assertStringContainsString("script-src 'self' 'unsafe-inline' 'unsafe-eval'", $csp);
+        $this->assertStringContainsString("frame-ancestors 'self'", $csp);
+        $this->assertStringContainsString("object-src 'none'", $csp);
+    }
+
+    public function test_hsts_is_sent_on_https(): void
+    {
+        url()->forceScheme('https');
+
+        $response = $this->get('/');
+
+        $response->assertHeader('Strict-Transport-Security', 'max-age=31536000');
     }
 
     public function test_admin_can_link_ios_passwords_two_factor(): void

@@ -18,7 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: '*');
+        // O TLS termina no Apache. Confiar em qualquer cliente deixaria o limite de login
+        // ser contornado com X-Forwarded-For.
+        $middleware->trustProxies(at: '127.0.0.1');
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => AuthHome::url(Auth::user()));
         $middleware->validateCsrfTokens(except: [

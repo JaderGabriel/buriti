@@ -27,6 +27,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->lockProductionRuntime();
+
         $this->app->singleton(SettingService::class);
         $this->app->singleton(ImapMailboxStore::class);
         $this->app->singleton(MailboxStore::class, fn ($app) => $app->make(ImapMailboxStore::class));
@@ -87,5 +89,24 @@ class AppServiceProvider extends ServiceProvider
                 );
             });
         }
+    }
+
+    /**
+     * Produção não pode voltar a mostrar stack traces nem enviar o cookie de sessão em claro,
+     * mesmo que o .env (já exposto) ainda diga o contrário.
+     */
+    private function lockProductionRuntime(): void
+    {
+        if (! $this->app->environment('production')) {
+            return;
+        }
+
+        config([
+            'app.debug' => false,
+            'session.encrypt' => true,
+            'session.secure' => true,
+            'session.http_only' => true,
+            'session.same_site' => 'lax',
+        ]);
     }
 }

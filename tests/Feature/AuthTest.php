@@ -61,6 +61,32 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_password_login_finds_user_by_email_or_username(): void
+    {
+        $this->fakeTelegramApi();
+
+        $user = User::factory()->telegramLinked()->create([
+            'email' => 'lookup@buriti.dev.br',
+            'username' => 'lookupuser',
+            'password' => 'secret123',
+        ]);
+
+        $this->post(route('login'), [
+            'login' => 'lookup@buriti.dev.br',
+            'password' => 'secret123',
+        ])->assertRedirect(route('login.two-factor'));
+
+        $this->post(route('login.two-factor.cancel'))->assertRedirect(route('login'));
+
+        $this->post(route('login'), [
+            'login' => 'lookupuser',
+            'password' => 'secret123',
+        ])->assertRedirect(route('login.two-factor'));
+
+        $this->assertSame($user->id, User::findForLogin('lookupuser')?->id);
+        $this->assertSame($user->id, User::findForLogin('lookup@buriti.dev.br')?->id);
+    }
+
     public function test_invalid_credentials_are_rejected(): void
     {
         User::factory()->create(['email' => 'admin@buriti.dev.br', 'username' => 'adminonly']);

@@ -85,34 +85,34 @@ if (app()->environment('local') && env('LOCAL_MAIL_QA') === '1') {
 Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [LoginController::class, 'create'])->name('login');
     Route::post('/admin/login', [LoginController::class, 'store'])
-        ->middleware('throttle:5,1');
+        ->middleware('throttle:5,1,login');
     Route::get('/admin/login/2fa', [LoginController::class, 'twoFactor'])
         ->name('login.two-factor');
     Route::post('/admin/login/2fa', [LoginController::class, 'confirmTwoFactor'])
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:10,1,login-2fa')
         ->name('login.two-factor.confirm');
     Route::post('/admin/login/2fa/reenviar', [LoginController::class, 'resendTwoFactor'])
-        ->middleware('throttle:4,1')
+        ->middleware('throttle:4,1,login-2fa-resend')
         ->name('login.two-factor.resend');
     Route::post('/admin/login/2fa/cancelar', [LoginController::class, 'cancelTwoFactor'])
         ->name('login.two-factor.cancel');
     Route::post('/admin/login/telegram/start', [LoginController::class, 'startTelegram'])
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:10,1,login-telegram-start')
         ->name('login.telegram.start');
     Route::get('/admin/login/telegram/status/{token}', [LoginController::class, 'telegramStatus'])
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:60,1,login-telegram-status')
         ->name('login.telegram.status');
     Route::get('/admin/login/telegram/complete/{token}', [LoginController::class, 'completeTelegram'])
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:20,1,login-telegram-complete')
         ->name('login.telegram.complete');
     Route::get('/admin/login/telegram/callback', [LoginController::class, 'telegramWidget'])
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:20,1,login-telegram-callback')
         ->name('login.telegram.callback');
     Route::post('/admin/login/passkey/options', [LoginController::class, 'passkeyOptions'])
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:20,1,login-passkey-options')
         ->name('login.passkey.options');
     Route::post('/admin/login/passkey', [LoginController::class, 'passkeyLogin'])
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:10,1,login-passkey')
         ->name('login.passkey');
 });
 
