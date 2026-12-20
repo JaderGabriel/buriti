@@ -38,6 +38,7 @@ use App\Http\Controllers\Jirau\StatusController as JirauStatusController;
 use App\Http\Controllers\Jirau\StepController as JirauStepController;
 use App\Http\Controllers\Jirau\TimeController as JirauTimeController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\SiteSeoController;
 use App\Http\Controllers\TelegramWebhookController;
 use App\Http\Controllers\TestimonialController;
 use App\Models\User;
@@ -47,6 +48,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/privacidade', [SiteController::class, 'privacy'])->name('privacy');
 Route::get('/cookies', [SiteController::class, 'cookies'])->name('cookies');
+Route::get('/sitemap.xml', [SiteSeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [SiteSeoController::class, 'robots'])->name('seo.robots');
+Route::get('/llms.txt', [SiteSeoController::class, 'llms'])->name('seo.llms');
 Route::get('/ligar', [SiteController::class, 'call'])
     ->middleware('throttle:30,1')
     ->name('contact.call');

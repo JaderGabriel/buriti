@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="{{ $product['name'] }} — {{ $product['tagline'] }}. Consultoria em TI, sistemas, painéis de indicadores e gestão de projetos — da proposta à operação.">
     <title>@yield('title', $product['name'].' — '.$product['tagline'])</title>
+    @unless(request()->routeIs('home', 'privacy', 'cookies'))
+        <meta name="robots" content="noindex, nofollow">
+    @endunless
     @stack('head')
     <link rel="icon" href="{{ asset('images/logo-buriti.png') }}" type="image/png">
     <script>

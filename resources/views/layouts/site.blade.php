@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('head')
+    @include('site.partials.seo')
+@endpush
+
 @section('body')
 @php
     $sectionHref = static fn (string $id): string => request()->routeIs('home')

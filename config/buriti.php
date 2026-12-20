@@ -13,6 +13,20 @@ return [
     'codename' => 'Porto',
     'tagline' => 'Tecnologia para Pessoas',
 
+    'seo' => [
+        'description' => 'Consultoria em TI, sistemas Laravel, Moodle, i-Educar e painéis de indicadores. A BURI-TI acompanha da proposta à operação, com escopo claro.',
+        'locale' => 'pt_BR',
+        'area_served' => 'Brasil',
+        'alternate_names' => [
+            'BURI-TI Tecnologia',
+            'BURI-TI Tecnologia para Negócios',
+        ],
+        'pages' => [
+            'privacy' => 'Política de privacidade da BURI-TI: tratamento de dados no site, CRM, Telegram e Google, em conformidade com a LGPD.',
+            'cookies' => 'Política de cookies da BURI-TI: cookies necessários, preferências de interface e ausência de analytics de publicidade.',
+        ],
+    ],
+
     'contact' => [
         'email' => null,
         'phone' => null,
