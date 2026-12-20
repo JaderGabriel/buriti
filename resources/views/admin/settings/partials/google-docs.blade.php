@@ -40,7 +40,7 @@
             Depois disso, ao criar uma tarefa com Meet, o CRM cria o evento pela API, gera o link Meet e guarda em <code>meet_url</code> — sem sair do site.
         </p>
         <p class="admin-docs__note">
-            Se aparecer <strong>Erro 400: redirect_uri_mismatch</strong>, a URI no Console precisa coincidir com a mostrada acima (incluindo <code>/public</code> se estiver no APP_URL).
+            Se aparecer <strong>Erro 400: redirect_uri_mismatch</strong>, a URI no Console precisa coincidir exatamente com a mostrada acima.
         </p>
         <p class="admin-docs__note">Fuso dos eventos: <code>APP_TIMEZONE=America/Sao_Paulo</code>.</p>
     </details>

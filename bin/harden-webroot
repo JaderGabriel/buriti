@@ -19,4 +19,14 @@ if [[ ! -f .htaccess ]] || ! grep -q 'composer\\.(json|lock)' .htaccess; then
     exit 1
 fi
 
+if grep -F -q 'public/ [R=301,L]' .htaccess; then
+    echo "o .htaccess ainda redireciona para public/ e pode expor o caminho do disco" >&2
+    exit 1
+fi
+
+if ! grep -F -q '/public/$1 [L]' .htaccess; then
+    echo "falta a reescrita interna para public/ sem mudar a URL" >&2
+    exit 1
+fi
+
 echo "webroot protegido em $ROOT"

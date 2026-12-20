@@ -219,7 +219,7 @@ class TelegramShareCardService
             return $configured;
         }
 
-        return 'https://buriti.dev.br/public';
+        return 'https://buriti.dev.br';
     }
 
     private function displayHost(string $url): string

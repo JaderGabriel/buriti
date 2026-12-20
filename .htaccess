@@ -1,6 +1,10 @@
-# O document root de produção aponta para a raiz do projeto (a app vive em /public).
+# O document root de produção é a raiz do projeto (a app vive em /public).
 # Sem isto, o Apache entrega .env, .git e o código-fonte como ficheiros estáticos.
 # O PHP não chega a correr nesses pedidos — a negação tem de ser aqui.
+#
+# A URL canónica é a raiz do domínio. /public fica só como pasta interna:
+# um redirect relativo (public/ sem barra inicial) expunha o caminho do disco
+# em Location, por exemplo /home/buriti/public_html/public/.
 
 <IfModule mod_autoindex.c>
     Options -Indexes
@@ -19,6 +23,7 @@ ServerSignature Off
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteBase /
 
     # Renovação TLS (Let's Encrypt) continua possível.
     RewriteRule ^\.well-known/ - [L]
@@ -27,7 +32,7 @@ ServerSignature Off
     RewriteRule (^|/)\. - [F,L]
 
     # Código, configuração, logs, dependências e chaves fora de public/.
-    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|node_modules|libraries)(/|$) - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor|node_modules|libraries|bin)(/|$) - [F,L]
 
     # Manifestos e entrypoints que revelam a stack ou não devem ser executados via HTTP.
     RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|auth\.json|phpunit\.xml(\.dist)?|vite\.config\..+|webpack\.mix\.js|yarn\.lock|pnpm-lock\.yaml)$ - [F,L]
@@ -35,12 +40,28 @@ ServerSignature Off
     # Cópias, dumps e material criptográfico.
     RewriteRule \.(sql|sqlite3?|log|bak|old|orig|swp|save|ini|key|pem|p12|pfx)$ - [F,L]
 
-    # Scripts deixados na pasta pública de uploads.
-    RewriteRule ^public/storage/.+\.(php[0-9]?|phtml|phar)$ - [F,L]
+    # Scripts na pasta pública de uploads, com ou sem o prefixo antigo /public.
+    RewriteRule ^(?:public/)?storage/.+\.(php[0-9]?|phtml|phar)$ - [F,L]
 
-    # Arquivos de backup na raiz. Zips servidos em public/storage continuam acessíveis.
+    # Arquivos de backup na raiz. Um zip que exista em public/ (ex. /storage/ficheiro.zip) continua acessível.
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-f
     RewriteRule ^(?!public/).+\.(zip|gz|tgz|tar|7z)$ - [F,L]
 
-    # A home continua a entrar pela pasta public/.
-    RewriteRule ^$ public/ [R=301,L]
+    # URLs antigas e o redirect que expunha o caminho no disco.
+    # Só GET/HEAD: um 301 em POST partiria o webhook do Telegram.
+    # Pedidos que já caíram em /public/ são tratados no .htaccess de lá
+    # (o Apache não volta a aplicar estas regras dentro dessa pasta).
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+home/buriti/public_html/public/?([^\s?]*) [NC]
+    RewriteRule ^home/buriti/public_html/public/?(.*)$ /$1 [R=301,L,NE]
+
+    # storage/ real (logs, sessões, cache) não é público.
+    # O que existe em public/storage (symlink dos uploads) continua acessível em /storage.
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-f
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-d
+    RewriteRule ^storage(/|$) - [F,L]
+
+    # O resto entra em public/ sem mudar o endereço no browser.
+    RewriteCond %{REQUEST_URI} !^/public(?:/|$)
+    RewriteRule ^(.*)$ /public/$1 [L]
 </IfModule>

@@ -206,7 +206,7 @@
                         <ol>
                             <li>Crie o bot no @BotFather e copie o token.</li>
                             <li>Grave aqui o token, o username e o segredo do webhook (ficam cifrados na base; não versionar no Git).</li>
-                            <li>Com <code>APP_URL</code> HTTPS (ex. com <code>/public</code>): <code>php artisan telegram:configure</code>. Se o nome der rate limit: <code>--skip-name --drop-pending</code>.</li>
+                            <li>Com <code>APP_URL</code> em HTTPS: <code>php artisan telegram:configure</code>. Se o nome der rate limit: <code>--skip-name --drop-pending</code>.</li>
                             <li>No bot: <code>/login email_ou_usuario | senha</code> — só contas admin. A mensagem com senha é apagada.</li>
                             <li>No site, use só “Continuar com Telegram” (desafio temporário no bot). <code>/logout</code> encerra a sessão do bot.</li>
                             <li>Comandos: <code>/ajuda</code>, listas do CRM, <code>/jiraus</code>, <code>/jirau ID</code>, <code>/cartao ID</code> e <code>add</code>/<code>set</code>/<code>del</code>.</li>

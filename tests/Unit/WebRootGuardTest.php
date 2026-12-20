@@ -15,8 +15,10 @@ class WebRootGuardTest extends TestCase
         $this->assertStringContainsString('storage', $rules);
         $this->assertStringContainsString('[F,L]', $rules);
         $this->assertStringContainsString('\\.well-known/', $rules);
-        $this->assertStringContainsString('public/ [R=301,L]', $rules);
-        $this->assertStringContainsString('public/storage/', $rules);
+        $this->assertStringNotContainsString('public/ [R=301,L]', $rules);
+        $this->assertStringContainsString('THE_REQUEST', $rules);
+        $this->assertStringContainsString('/public/$1 [L]', $rules);
+        $this->assertStringContainsString('REQUEST_METHOD', $rules);
         $this->assertStringContainsString('zip|gz|tgz|tar|7z', $rules);
         $this->assertStringContainsString('Strict-Transport-Security', $rules);
     }
@@ -28,5 +30,8 @@ class WebRootGuardTest extends TestCase
         $this->assertStringContainsString('(^|/)\.', $rules);
         $this->assertStringContainsString('[F,L]', $rules);
         $this->assertStringContainsString('storage/.+\\.(php', $rules);
+        $this->assertStringContainsString('THE_REQUEST', $rules);
+        $this->assertStringContainsString('RewriteRule ^(.*)$ /$1 [R=301,L,NE]', $rules);
+        $this->assertStringContainsString('^/public(/.+)/$', $rules);
     }
 }

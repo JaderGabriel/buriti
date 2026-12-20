@@ -21,9 +21,22 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
+    # /public e /public/... na barra de endereço passam a ser a raiz do domínio.
+    # THE_REQUEST distingue o pedido do browser da reescrita interna (essa não leva /public).
+    # POST/PUT ficam de fora para o webhook do Telegram continuar no URL antigo.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+public(?:/|\s|\?) [NC]
+    RewriteRule ^(.*)$ /$1 [R=301,L,NE]
+
+    # Barra final. Depois da reescrita interna o URI pode ser /public/admin/;
+    # o Location tem de sair sem esse prefixo, senão o browser volta a mostrar /public.
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteCond %{REQUEST_URI} ^/public(/.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_URI} ^(/.*)/$
     RewriteRule ^ %1 [L,R=301]
 
     # Send Requests To Front Controller...

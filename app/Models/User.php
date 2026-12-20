@@ -200,7 +200,7 @@ class User extends Authenticatable
             return null;
         }
 
-        // Usa APP_URL (inclui /public em produção) para não cair em /storage na raiz do domínio.
+        // Segue APP_URL. Em produção a URL canónica não leva /public.
         return Storage::disk('public')->url($this->avatar_path);
     }
 

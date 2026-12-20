@@ -122,7 +122,7 @@ class TelegramConfigureCommand extends Command
 
                 if (! str_starts_with($url, 'https://')) {
                     $this->warn("Webhook exige HTTPS público. URL atual: {$url}");
-                    $this->line('Use: php artisan telegram:configure --webhook-url=https://buriti.dev.br/public/webhooks/telegram/'.$secret);
+                    $this->line('Use: php artisan telegram:configure --webhook-url=https://buriti.dev.br/webhooks/telegram/'.$secret);
                 } else {
                     $hook = $api->setWebhook($url, $secret, (bool) $this->option('drop-pending'));
                     if ($hook['ok'] ?? false) {
