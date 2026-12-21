@@ -20,6 +20,8 @@ class HomePageTest extends TestCase
         $response->assertOk();
         $response->assertSee('BURI-TI', false);
         $response->assertSee('Tecnologia para Pessoas', false);
+        $response->assertSee('varsenne-site-verification', false);
+        $response->assertSee('varsenne-e8e4345d20e106f48f60f2c78f94720c', false);
         $response->assertSee('Consultoria em TI', false);
         $response->assertSee('Do primeiro contato à operação', false);
         $response->assertSee('Área admin', false);

@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if(request()->routeIs('home'))
+        <meta name="varsenne-site-verification" content="varsenne-e8e4345d20e106f48f60f2c78f94720c">
+    @endif
     <title>@yield('title', $product['name'].' — '.$product['tagline'])</title>
     @unless(request()->routeIs('home', 'privacy', 'cookies'))
         <meta name="robots" content="noindex, nofollow">
