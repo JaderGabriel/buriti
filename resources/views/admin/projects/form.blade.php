@@ -149,7 +149,7 @@
                             <span class="text-mist">Contrato (PDF/DOC/imagem)</span>
                             <input type="file" name="contract" accept=".pdf,.doc,.docx,image/*" class="mt-1.5 w-full text-mist file:mr-3 file:rounded-sm file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:text-white">
                             @if($project->contractUrl())
-                                <a href="{{ $project->contractUrl() }}" target="_blank" class="mt-3 inline-block text-sm text-brand-bright">Abrir contrato atual</a>
+                                <a href="{{ $project->contractUrl() }}" target="_blank" rel="noopener" class="mt-3 inline-block text-sm text-brand-bright">Abrir contrato atual</a>
                             @endif
                         </label>
                     </div>

@@ -403,7 +403,7 @@ return [
             'category' => 'BI & Painéis',
             'information' => 'Plataforma web Laravel para dados educacionais por município: painéis, análise e ligação a bases i-Educar por cidade (MySQL ou PostgreSQL conforme a configuração).',
             'website_url' => 'https://analise.serventecassessoria.com.br',
-            'github_url' => 'https://github.com/JaderGabriel/serventec-servlitcys',
+            'github_url' => null,
             'stack' => ['Laravel', 'PHP', 'MySQL', 'PostgreSQL', 'Dashboards'],
             'status' => 'active',
             'is_public' => true,

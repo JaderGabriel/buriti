@@ -257,10 +257,15 @@ class HomePageTest extends TestCase
         $this->assertSame('images/projects/servlitcys.svg', $project->logo_path);
         $this->assertStringContainsString('images/projects/servlitcys.svg', (string) $project->logoUrl());
 
+        $this->assertNull($project->github_url);
+        $this->assertSame('https://analise.serventecassessoria.com.br', $project->website_url);
+
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('images/projects/servlitcys.svg', false)
-            ->assertSee('Servlitcys', false);
+            ->assertSee('Servlitcys', false)
+            ->assertSee('https://analise.serventecassessoria.com.br', false)
+            ->assertDontSee('https://github.com/JaderGabriel/serventec-servlitcys', false);
     }
 
     public function test_call_page_opens_tel_link(): void
