@@ -18,6 +18,8 @@ class LegalPagesTest extends TestCase
             ->assertSee('LGPD', false)
             ->assertSee('Telegram', false)
             ->assertSee('Google', false)
+            ->assertSee('Varsenne', false)
+            ->assertSee('api.varsenne.com.br', false)
             ->assertSee('TOTP', false)
             ->assertSee('chave de acesso', false)
             ->assertSee('WebAuthn', false)
@@ -60,6 +62,7 @@ class LegalPagesTest extends TestCase
             ->assertSee('Desenvolvido e mantido por', false)
             ->assertSee('Política de Privacidade', false)
             ->assertSee('Política de Cookies', false)
+            ->assertSee('site-varsenne-seal', false)
             ->assertSee('Cookies e privacidade', false)
             ->assertSee('Aceitar', false)
             ->assertSee('cookie-banner', false);

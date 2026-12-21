@@ -53,7 +53,7 @@ class SiteController extends Controller
     public function privacy(): View
     {
         return view('site.legal.privacy', [
-            'updatedAt' => '29/10/2026',
+            'updatedAt' => '21/12/2026',
             'privacyEmail' => $this->privacyEmail(),
         ]);
     }

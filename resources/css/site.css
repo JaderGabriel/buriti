@@ -381,6 +381,29 @@ html.dark [data-site-shell] .method-icon {
     backdrop-filter: blur(16px);
 }
 
+.site-varsenne-seal {
+    display: inline-flex;
+    margin-top: 0.9rem;
+    line-height: 0;
+    border-radius: 12px;
+}
+
+.site-varsenne-seal:focus-visible {
+    outline: 2px solid var(--site-blue);
+    outline-offset: 3px;
+}
+
+.site-varsenne-seal__img {
+    display: block;
+    width: min(16.25rem, 100%);
+    height: auto;
+}
+
+html.light .site-varsenne-seal__img--dark,
+html.dark .site-varsenne-seal__img--light {
+    display: none;
+}
+
 .site-footer__meta {
     display: flex;
     justify-content: center;

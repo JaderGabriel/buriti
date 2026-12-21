@@ -134,6 +134,29 @@ class HomePageTest extends TestCase
         $this->assertStringContainsString('data-back-to-top', $html);
     }
 
+    public function test_home_footer_shows_varsenne_seal_for_light_and_dark_themes(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('https://varsenne.com.br/verify/buriti-be8fbd', $html);
+        $this->assertStringContainsString('https://api.varsenne.com.br/api/badges/4aa3b21f-f16c-4753-aa97-4fdd5ba88745?theme=light', $html);
+        $this->assertStringContainsString('https://api.varsenne.com.br/api/badges/4aa3b21f-f16c-4753-aa97-4fdd5ba88745"', $html);
+        $this->assertStringContainsString('site-varsenne-seal__img--light', $html);
+        $this->assertStringContainsString('site-varsenne-seal__img--dark', $html);
+        $this->assertStringContainsString('alt="Selo Varsenne"', $html);
+        $this->assertStringContainsString('rel="noopener"', $html);
+
+        $sealPos = strpos($html, 'site-varsenne-seal');
+        $copyrightPos = strpos($html, '©');
+        $versionsPos = strpos($html, 'site-versions');
+
+        $this->assertNotFalse($sealPos);
+        $this->assertNotFalse($copyrightPos);
+        $this->assertNotFalse($versionsPos);
+        $this->assertGreaterThan($copyrightPos, $sealPos);
+        $this->assertGreaterThan($sealPos, $versionsPos);
+    }
+
     public function test_home_page_shows_public_projects_only(): void
     {
         $public = Project::factory()->public()->create(['name' => 'Projeto Público BURITI']);

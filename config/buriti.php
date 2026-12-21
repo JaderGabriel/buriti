@@ -27,6 +27,11 @@ return [
         ],
     ],
 
+    'varsenne' => [
+        'verify_url' => 'https://varsenne.com.br/verify/buriti-be8fbd',
+        'badge_url' => 'https://api.varsenne.com.br/api/badges/4aa3b21f-f16c-4753-aa97-4fdd5ba88745',
+    ],
+
     'contact' => [
         'email' => null,
         'phone' => null,

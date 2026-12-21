@@ -67,6 +67,7 @@
                         <li><strong class="text-snow">Hospedagem e e-mail</strong> da infraestrutura onde o site e o painel correm.</li>
                         <li><strong class="text-snow">Telegram</strong> (Bot API), quando um administrador vincula o chat: códigos 2FA, desafios de login e avisos operacionais que podem incluir nome, telefone, e-mail ou assunto de um lead/tarefa.</li>
                         <li><strong class="text-snow">Google</strong> (Calendar e Drive), só se um administrador ligar a conta OAuth no painel.</li>
+                        <li><strong class="text-snow">Varsenne</strong>, ao carregar o selo de verificação no rodapé: o navegador pede a imagem a <span class="text-snow">api.varsenne.com.br</span>, o que pode enviar o endereço IP e dados técnicos da requisição. O clique no selo abre a página pública de verificação.</li>
                     </ul>
                     <p class="mt-3">
                         Códigos 2FA e desafios de login são de curta duração. O Telegram e o Google tratam dados segundo as respectivas políticas, em servidores que podem ficar fora do Brasil.

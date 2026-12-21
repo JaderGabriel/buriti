@@ -153,6 +153,38 @@
                 <span aria-hidden="true">·</span>
                 <span>LGPD</span>
             </p>
+            @php
+                $varsenneVerifyUrl = config('buriti.varsenne.verify_url');
+                $varsenneBadgeUrl = config('buriti.varsenne.badge_url');
+            @endphp
+            @if(filled($varsenneVerifyUrl) && filled($varsenneBadgeUrl))
+                <a
+                    href="{{ $varsenneVerifyUrl }}"
+                    class="site-varsenne-seal"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Selo Varsenne: verificado e monitorado 24/7. Abrir verificação pública"
+                >
+                    <img
+                        src="{{ $varsenneBadgeUrl }}?theme=light"
+                        alt="Selo Varsenne"
+                        class="site-varsenne-seal__img site-varsenne-seal__img--light"
+                        width="260"
+                        height="54"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <img
+                        src="{{ $varsenneBadgeUrl }}"
+                        alt="Selo Varsenne"
+                        class="site-varsenne-seal__img site-varsenne-seal__img--dark"
+                        width="260"
+                        height="54"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </a>
+            @endif
         </div>
         @isset($runtimeVersions)
             <div class="site-footer__meta">
